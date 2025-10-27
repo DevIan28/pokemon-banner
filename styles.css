@@ -1,0 +1,622 @@
+/* ====== THEMING ====== */
+:root{
+  --bg:#0b0f17; --bg-2:#0e1421;
+  --text:#e9eef7; --muted:#aab4c5;
+  --primary:#3ea6ff; --primary-700:#2b87d1;
+  --accent:#ffd166; --card:#141a27; --chip:#1e2636; --band:#111318;
+
+  --hp:#ff595e; --atk:#f8961e; --def:#8ac926;
+  --spa:#00bbf9; --spd:#9b5de5; --spe:#ffca3a;
+
+  --dex-red1:#e53945; --dex-red2:#b51d29; --dex-frame:#1a2232; --dex-screen:#0e1526;
+
+  --hero-yellow:#ffde59; --hero-red:#ff595e; --hero-blue:#3ea6ff;
+  --radial-yellow: rgba(255, 235, 59, 0.18);
+  --radial-red:    rgba(255, 77,  90, 0.20);
+  --radial-blue:   rgba(33, 150, 243, 0.25);
+
+  --heading: color-mix(in oklab, #ffffff 86%, var(--primary) 14%);
+  --heading-shadow: 0 2px 22px color-mix(in oklab, var(--primary) 30%, #000 70%);
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+/* Accesibilidad: skip link */
+.skip-link{
+  position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  left:16px;top:16px;width:auto;height:auto;padding:.5rem .75rem;background:#000;color:#fff;border-radius:.5rem;z-index:1000;
+}
+
+/* Fondo global (toda la página) */
+body{
+  background:
+    radial-gradient(circle at 30% 20%, var(--radial-yellow), transparent 60%),
+    radial-gradient(circle at 80% 30%, var(--radial-red), transparent 65%),
+    radial-gradient(circle at 60% 80%, var(--radial-blue), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' stroke='%23ffffff10' stroke-width='4' fill='none'/%3E%3Cpath d='M2 50h96' stroke='%23ffffff10' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' stroke='%23ffffff10' stroke-width='4' fill='none'/%3E%3C/svg%3E")
+      repeat center / 180px 180px,
+    linear-gradient(180deg, var(--hero-yellow) 0%, var(--hero-red) 40%, var(--hero-blue) 100%);
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+  animation: bgFloat 25s ease-in-out infinite alternate;
+}
+@keyframes bgFloat {
+  0% { background-position: 0 0,80% 30%,60% 80%,center,0 0; }
+  100% { background-position: 30% 20%,100% 40%,80% 100%,center,0 200px; }
+}
+
+.container{width:min(1100px,92%);margin-inline:auto}
+
+/* Header simple */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(10,12,18,.45);
+  backdrop-filter: blur(10px);
+}
+.header-wrap{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text)}
+.pokeball-logo{width:28px;height:28px}
+.brand-text{font-weight:800;letter-spacing:.3px}
+.nav a{color:var(--muted);text-decoration:none;margin-left:1rem;font-weight:700}
+.nav a:hover{color:var(--text)}
+
+/* HERO */
+.hero{position:relative;min-height:70vh;display:grid;align-items:end}
+.overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(11,15,23,.18), rgba(11,15,23,.65) 55%, transparent 100%);
+}
+.hero-content{position:relative;padding:6rem 0 3rem;max-width:880px}
+.title, .section-title, .heading, .subheading{
+  color:var(--heading);
+  text-shadow: var(--heading-shadow);
+}
+.title{font-size:clamp(2rem,5vw,3.2rem);margin:.25rem 0}
+.tagline{color:var(--accent);font-weight:800;margin:.25rem 0 1rem}
+.summary{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* Search */
+.search{margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.search input{
+  flex:1;min-width:240px;background:#0f1524;border:1px solid #1f2a41;color:var(--text);
+  border-radius:.75rem;padding:.8rem 1rem;outline:none
+}
+.btn{
+  background:var(--primary);color:#07111f;padding:.8rem 1rem;border-radius:.75rem;border:none;
+  font-weight:800;cursor:pointer;transition:transform .05s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover{background:var(--primary-700);box-shadow:0 10px 24px color-mix(in oklab, var(--primary) 35%, transparent)}
+.btn:active{transform: translateY(1px)}
+.btn.ghost{background:transparent;border:1px solid #284065;color:#cfe2ff}
+.btn.ghost:hover{background:#0f1627}
+
+/* Mini-card */
+.mini-card{
+  margin-top:1rem;display:flex;align-items:center;gap:.75rem;background:#0f1524a6;border:1px solid #1f2a41;
+  border-radius:1rem;padding:.6rem .8rem;width:max-content;backdrop-filter: blur(6px);
+}
+.mini-card img{height:48px;width:48px;image-rendering:pixelated}
+
+/* Sección Serie */
+.series{padding:2.25rem 0}
+.series-grid{display:grid;gap:1rem;grid-template-columns:2fr 1fr 1fr;align-items:start}
+@media (max-width:1000px){.series-grid{grid-template-columns:1fr}}
+.series-card{
+  background:rgba(15,21,36,.6);
+  border:1px solid #1f2a41;
+  padding:1rem;border-radius:1rem;
+}
+.series-card p{margin:.2rem 0 0}
+.series .pill-list{margin-top:.4rem}
+
+/* POKÉDEX */
+.info{padding:2.5rem 0}
+.section-title{font-size:clamp(1.4rem,3.2vw,2rem);margin:0 0 1rem;font-weight:900;letter-spacing:.4px}
+.pokedex-grid{display:grid;gap:1rem;grid-template-columns:2fr 1fr 1fr}
+@media (max-width:1000px){.pokedex-grid{grid-template-columns:1fr}}
+
+.pokedex-card{
+  position:relative;border-radius:18px;border:1px solid var(--dex-frame);
+  background:linear-gradient(180deg,var(--dex-red1),var(--dex-red2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 12px 28px rgba(0,0,0,.35);
+  overflow:hidden;min-height:260px; transition: transform .15s ease, box-shadow .2s ease;
+}
+.pokedex-card:hover{ transform: translateY(-2px); box-shadow: 0 18px 36px rgba(0,0,0,.45); }
+.pokedex-card.big{min-height:480px}
+
+.screw{position:absolute;width:22px;height:22px;opacity:.9}
+.screw.tl{top:8px;left:8px}
+.screw.tr{top:8px;right:8px}
+.screw.bl{bottom:8px;left:8px}
+.screw.br{bottom:8px;right:8px}
+
+.dex-top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 .9rem}
+.dex-top.mini{height:40px}
+.leds{display:flex;gap:.35rem}
+.led{width:12px;height:12px;border-radius:50%;box-shadow:0 0 12px rgba(0,0,0,.4) inset, 0 0 8px rgba(0,0,0,.25)}
+.led-blue{background:#5cc7ff}
+.led-yellow{background:#ffd166}
+.led-green{background:#8de66e}
+
+.dex-title{display:flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:.3px}
+.dex-pokeball{width:22px;height:22px}
+
+.dex-band{height:12px;background:var(--band)}
+.dex-band.mini{height:8px}
+
+.dex-screen{
+  background:radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.06), transparent 45%), var(--dex-screen);
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(0,0,0,.35);
+  margin:12px; border-radius:14px; padding:14px; min-height:160px
+}
+.dex-screen.mini{min-height:120px}
+
+.card-header{display:flex;align-items:center;gap:1rem}
+.poke-img{
+  width:128px;height:128px;object-fit:contain;image-rendering:pixelated;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
+}
+.types{display:flex;gap:.5rem;flex-wrap:wrap}
+.type{
+  padding:.3rem .6rem;border-radius:999px;border:1px solid #27324a;background:#0e1526;color:#d8e3ff;font-size:.9rem;
+  display:inline-flex;align-items:center;gap:.35rem
+}
+.type::before{
+  content:'';display:inline-block;width:14px;height:14px;mask:url('#icon-pokeball') no-repeat center/contain;background:#d8e3ff;opacity:.85
+}
+.flavor{color:#cfd7e6}
+
+/* Stats */
+.stats{display:grid;gap:.6rem;margin-top:.6rem}
+.stat{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:.6rem}
+.stat span{color:#a7b1c6;font-size:.85rem;text-align:right}
+.bar{height:10px;background:#0d1322;border:1px solid #1e2a42;border-radius:999px;overflow:hidden}
+.fill{height:100%; width:0%}
+#stat-hp{background:var(--hp)}
+#stat-atk{background:var(--atk)}
+#stat-def{background:var(--def)}
+#stat-spa{background:var(--spa)}
+#stat-spd{background:var(--spd)}
+#stat-spe{background:var(--spe)}
+
+.pill-list{display:flex;gap:.5rem;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.pill-list li{background:#0f1524;border:1px solid #1f2a41;padding:.35rem .6rem;border-radius:999px;font-size:.92rem}
+
+/* 3D (dos columnas) */
+.model3d-section{padding:2.5rem 0;background:transparent}
+.helper{color:#d0d7e8;margin:0 0 1rem}
+.sketchfab-grid{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media (max-width: 900px){.sketchfab-grid{grid-template-columns:1fr}}
+.sketchfab-embed-wrapper{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;
+  border:1px solid #1a2232;background:#0a0d13;
+}
+.sketchfab-embed-wrapper iframe{position:absolute;inset:0;width:100%;height:100%}
+.sf-credit{font-size:13px;margin:6px;color:#d0d7e8}
+
+/* Footer */
+.site-footer{padding:1.5rem 0;text-align:center;color:#d0d7e8}
+
+/* ==== NUEVO ESTILO DE LA SECCIÓN “LA SERIE” ==== */
+.series-banner {
+  position: relative;
+  padding: 4rem 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.series-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08), transparent 70%);
+  backdrop-filter: blur(20px);
+  z-index: 1;
+}
+
+.series-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.series-text {
+  flex: 1 1 420px;
+  max-width: 600px;
+}
+
+.series-sub {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0.8rem 0 1.5rem;
+  font-size: 1.05rem;
+}
+
+.series-info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.series-info li {
+  background: rgba(15, 21, 36, 0.5);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.98rem;
+}
+
+.series-info li strong {
+  color: var(--accent);
+  margin-right: 0.3rem;
+}
+
+.series-image {
+  flex: 0 1 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.series-image img {
+  width: 100%;
+  max-width: 280px;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+  animation: floatPika 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatPika {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@media (max-width: 850px) {
+  .series-content { flex-direction: column-reverse; text-align: center; }
+  .series-text { max-width: 100%; }
+  .series-image img { max-width: 220px; }
+}
+
+/* ===== SECCIÓN DESCRIPCIÓN DE SERIE ===== */
+.series-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.series-text {
+  flex: 1 1 480px;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.series-title {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+.series-desc {
+  color: #e9ecf7;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+/* Tarjetas pequeñas */
+.series-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.info-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 18px rgba(255,255,255,0.15);
+}
+
+.info-card h3 {
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.info-card p {
+  color: #f5f7ff;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Imagen de Pikachu */
+.series-image {
+  flex: 0 1 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.series-image img {
+  width: 100%;
+  max-width: 340px;
+  animation: floatPika 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+}
+
+@keyframes floatPika {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* Buscador debajo */
+.hero .search {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 850px) {
+  .series-container {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .series-text {
+    align-items: center;
+  }
+  .series-image img {
+    max-width: 260px;
+  }
+}
+/* ==== NAVBAR MEJORADO (Glass Effect + Sticky) ==== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  background: rgba(15, 20, 35, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 999;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Logo Pokédex */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.brand:hover {
+  transform: scale(1.05);
+}
+
+.pokeball-logo {
+  width: 28px;
+  height: 28px;
+  fill: var(--primary, #ff4d5a);
+}
+
+/* Navegación */
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: #e6ebff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.4px;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--primary, #ff4d5a);
+  transition: width 0.25s ease;
+}
+
+.nav a:hover {
+  color: var(--primary, #ff4d5a);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Efecto de cambio al hacer scroll */
+body.scrolled .site-header {
+  background: rgba(15, 20, 35, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Compensar el header fijo para que no tape el contenido */
+body {
+  scroll-padding-top: 80px;
+}
+/* ===== NAVBAR RESPONSIVE (Glass + Animado) ===== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  background: rgba(15, 20, 35, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 999;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Logo Pokédex */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.3rem;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease;
+}
+.brand:hover { transform: scale(1.05); }
+.pokeball-logo { width: 28px; height: 28px; fill: var(--primary, #ff4d5a); }
+
+/* Navegación */
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.nav a {
+  color: #e6ebff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  transition: color 0.25s ease;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--primary, #ff4d5a);
+  transition: width 0.25s ease;
+}
+.nav a:hover {
+  color: var(--primary, #ff4d5a);
+}
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Hamburguesa */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.menu-toggle span {
+  height: 3px;
+  width: 100%;
+  border-radius: 2px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+/* Responsive - menú móvil */
+@media (max-width: 780px) {
+  .menu-toggle { display: flex; z-index: 1001; }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 60%;
+    max-width: 300px;
+    height: 100vh;
+    background: rgba(10, 14, 25, 0.95);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    transition: right 0.3s ease;
+  }
+  .nav a {
+    font-size: 1.2rem;
+  }
+  .nav.active {
+    right: 0;
+  }
+
+  /* Animación del botón al abrir */
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(7px);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-7px);
+  }
+}
+
+/* Efecto de scroll */
+body.scrolled .site-header {
+  background: rgba(15, 20, 35, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Ajuste para el header fijo */
+body {
+  scroll-padding-top: 80px;
+}

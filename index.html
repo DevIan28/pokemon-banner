@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es" data-theme="pokeball">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokémon 3D Banner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.png" type="image/x-icon">
+  <meta name="description" content="Banner interactivo de Pokémon con PokeAPI y modelos 3D de Sketchfab." />
+</head>
+<body>
+  <a class="skip-link" href="#banner">Saltar al contenido</a>
+
+  <!-- SVG ICONOS -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden">
+    <symbol id="icon-pokeball" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="pb-red" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff4d5a"/>
+          <stop offset="100%" stop-color="#c91d2b"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#0b0f17" stroke-width="4"/>
+      <path d="M2,50 h96" stroke="#0b0f17" stroke-width="8"/>
+      <path d="M4,50 A46,46 0 0 1 96,50 L96,50 A46,46 0 0 0 4,50 Z" fill="url(#pb-red)"/>
+      <circle cx="50" cy="50" r="16" fill="#ffffff" stroke="#0b0f17" stroke-width="6"/>
+      <circle cx="50" cy="50" r="8" fill="#e5eefc" stroke="#93a0b4" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-screw" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="#8a95a8" stroke="#5a6578" stroke-width="2"/>
+      <path d="M6 12h12M12 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- HEADER RESPONSIVE -->
+<header class="site-header" id="top" role="banner">
+  <div class="container header-wrap">
+    <a class="brand" href="#banner">
+      <svg class="pokeball-logo"><use href="#icon-pokeball"/></svg>
+      <span class="brand-text">Pokédex 3D</span>
+    </a>
+
+    <!-- Botón hamburguesa -->
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav-menu" aria-label="Navegación principal">
+      <a href="#banner">Inicio</a>
+      <a href="#search-section">Buscador</a>
+      <a href="#info">Pokédex</a>
+      <a href="#model3d">3D</a>
+    </nav>
+  </div>
+</header>
+
+
+  <main id="main" role="main">
+    <!-- DESCRIPCIÓN DE LA SERIE -->
+    <section id="banner" class="hero" aria-labelledby="hero-title">
+      <div class="overlay"></div>
+      <div class="container hero-content">
+
+        <div class="series-container">
+          <!-- COLUMNA IZQUIERDA -->
+          <div class="series-text">
+            <h1 id="hero-title" class="series-title">La Serie Pokémon</h1>
+            <p class="series-desc">
+              Desde 1997, <strong>Pokémon</strong> ha acompañado a generaciones de fans con historias de amistad, aventura y superación.  
+              A lo largo de múltiples regiones, entrenadores y criaturas únicas, la serie ha evolucionado manteniendo su esencia: 
+              “¡Hazte con todos!”.
+            </p>
+
+            <!-- TARJETAS INFO -->
+            <div class="series-cards">
+              <div class="info-card">
+                <h3>🌎 Temporadas</h3>
+                <p>Más de <strong>25</strong> regiones como Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola y Galar.</p>
+              </div>
+              <div class="info-card">
+                <h3>⭐ Personajes</h3>
+                <p>Ash Ketchum, Pikachu, Misty, Brock, Team Rocket y los nuevos héroes Liko y Roy.</p>
+              </div>
+              <div class="info-card">
+                <h3>📺 Datos</h3>
+                <p><strong>Género:</strong> Aventura y fantasía<br>
+                <strong>Emisión:</strong> Desde el <em>1 de abril de 1997</em> por TV Tokyo.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: IMAGEN -->
+          <div class="series-image">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+                 alt="Pikachu saludando" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSCADOR -->
+    <section id="search-section" class="search-area">
+      <div class="container search-container">
+        <h2 class="section-title">Buscador Pokémon</h2>
+        <p class="search-hint">Atrapa tu Pokémon favorito y descubre sus tipos, habilidades y movimientos.</p>
+
+        <form id="search-form" class="search" role="search">
+          <input id="search-input" type="text" placeholder="Ej. pikachu, charizard, 25" />
+          <button class="btn" type="submit">Buscar</button>
+          <button class="btn ghost" type="button" id="btn-random">Aleatorio</button>
+        </form>
+
+        <div class="mini-card" id="mini-card" hidden>
+          <img id="mini-sprite" alt="Sprite del Pokémon" />
+          <div>
+            <h3 id="mini-name" class="heading">—</h3>
+            <p id="mini-types" class="types-line">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POKÉDEX -->
+    <section id="info" class="info container" aria-labelledby="dex-title">
+      <h2 id="dex-title" class="section-title">Pokédex</h2>
+
+      <div class="pokedex-grid" id="pokedex-grid">
+        <article class="pokedex-card big" id="card-details" aria-live="polite">
+          <svg class="screw tl"><use href="#icon-screw"/></svg>
+          <svg class="screw tr"><use href="#icon-screw"/></svg>
+          <svg class="screw bl"><use href="#icon-screw"/></svg>
+          <svg class="screw br"><use href="#icon-screw"/></svg>
+
+          <div class="dex-top">
+            <div class="leds">
+              <span class="led led-blue"></span>
+              <span class="led led-yellow"></span>
+              <span class="led led-green"></span>
+            </div>
+            <div class="dex-title">
+              <svg class="dex-pokeball"><use href="#icon-pokeball"/></svg>
+              <span>Pokédex</span>
+            </div>
+          </div>
+
+          <div class="dex-band"></div>
+
+          <div class="dex-screen">
+            <div class="card-header">
+              <img id="sprite" class="poke-img" alt="Sprite del Pokémon" />
+              <div>
+                <h3 id="name" class="heading">Selecciona un Pokémon</h3>
+                <div id="types" class="types"></div>
+              </div>
+            </div>
+            <p id="flavor" class="flavor">Usa el buscador para cargar datos desde PokeAPI.</p>
+
+            <div class="stats">
+              <div class="stat"><span>HP</span><div class="bar"><div id="stat-hp" class="fill"></div></div></div>
+              <div class="stat"><span>ATK</span><div class="bar"><div id="stat-atk" class="fill"></div></div></div>
+              <div class="stat"><span>DEF</span><div class="bar"><div id="stat-def" class="fill"></div></div></div>
+              <div class="stat"><span>SPA</span><div class="bar"><div id="stat-spa" class="fill"></div></div></div>
+              <div class="stat"><span>SPD</span><div class="bar"><div id="stat-spd" class="fill"></div></div></div>
+              <div class="stat"><span>SPE</span><div class="bar"><div id="stat-spe" class="fill"></div></div></div>
+            </div>
+          </div>
+
+          <div class="dex-controls">
+            <button class="btn-round" aria-label="A"></button>
+            <button class="btn-round" aria-label="B"></button>
+            <div class="dpad"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </article>
+
+        <article class="pokedex-card" id="card-abilities">
+          <div class="dex-screen mini">
+            <h4 class="subheading">Habilidades</h4>
+            <ul id="abilities" class="pill-list"></ul>
+          </div>
+        </article>
+
+        <article class="pokedex-card" id="card-moves">
+          <div class="dex-screen mini">
+            <h4 class="subheading">Movimientos</h4>
+            <ul id="moves" class="pill-list"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODELOS 3D -->
+    <section id="model3d" class="model3d-section">
+      <div class="container">
+        <h2 class="section-title">Modelos 3D Interactivos</h2>
+        <p class="helper">Interactúa con los modelos 3D de Pokémon directamente desde Sketchfab</p>
+
+        <div class="sketchfab-grid">
+          <!-- FireRed -->
+          <div class="sketchfab-embed-wrapper">
+            <iframe title="Pokemon Firered / Series 3D Remake"
+              frameborder="0" allowfullscreen
+              src="https://sketchfab.com/models/5454c59929764cedb90e58217f9fe198/embed">
+            </iframe>
+          </div>
+
+          <!-- Pikachu -->
+          <div class="sketchfab-embed-wrapper">
+            <iframe title="Pikachu Pokemon"
+              frameborder="0" allowfullscreen
+              src="https://sketchfab.com/models/fa09106a31ee4dbabb994c6a8da1eec9/embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Proyecto académico • HTML + CSS + JS + PokeAPI • Modelos 3D de Sketchfab</small>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+  // Efecto de scroll
+  window.addEventListener("scroll", () => {
+    document.body.classList.toggle("scrolled", window.scrollY > 10);
+  });
+
+  // Menú responsive
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("nav-menu");
+
+  toggle.addEventListener("click", () => {
+    toggle.classList.toggle("active");
+    nav.classList.toggle("active");
+  });
+
+  // Cierra menú al hacer clic en un enlace
+  document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      toggle.classList.remove("active");
+      nav.classList.remove("active");
+    });
+  });
+</script>
+
+</body>
+</html>
